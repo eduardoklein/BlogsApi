@@ -1,10 +1,12 @@
 const { Router } = require('express');
-const { createUser, getAllUsers } = require('../controller/user.controller');
+const { createUser, getAllUsers, getUserById } = require('../controller/user.controller');
 const validateNewUser = require('../middlewares/validateNewUser');
 const isNewUserFieldMissing = require('../middlewares/isNewUserFieldMissing');
 const validateJWT = require('../auth/validateJWT');
 
 const userRouter = Router();
+
+userRouter.get('/:id', validateJWT, getUserById);
 
 userRouter.get('/', validateJWT, getAllUsers);
 

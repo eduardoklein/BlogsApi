@@ -7,8 +7,16 @@ const createUser = async (req, _res) => {
 };
 
 const getAllUsers = async (_req, _res) => {
-  const result = User.findAll({ attributes: { exclude: ['password'] } });
-  console.log(result);
+  const result = await User.findAll({ attributes: { exclude: ['password'] } });
+  return result;
+};
+
+const getUserById = async (req, res) => {
+  const { id } = req.params;
+  const result = await User.findAll({ where: { id }, attributes: { exclude: ['password'] } });
+  if (result.length < 1) {
+    return res.status(404).json({ message: 'User does not exist' });
+  }
   return result;
 };
 
@@ -22,4 +30,5 @@ module.exports = {
   createUser,
   findUser,
   getAllUsers,
+  getUserById,
 };
