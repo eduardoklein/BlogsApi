@@ -1,6 +1,11 @@
 const userService = require('../services/user.service');
 const generateToken = require('../utils/tokenGenerator');
 
+const getAllUsers = async (req, res) => {
+  const result = await userService.getAllUsers(req, res);
+  return res.status(200).json(result);
+};
+
 const createUser = async (req, res) => {
   const { email } = req.body;
   await userService.createUser(req, res);
@@ -10,4 +15,5 @@ const createUser = async (req, res) => {
 
 module.exports = {
   createUser,
+  getAllUsers,
 };

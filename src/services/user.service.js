@@ -6,6 +6,12 @@ const createUser = async (req, _res) => {
   return result;
 };
 
+const getAllUsers = async (_req, _res) => {
+  const result = User.findAll({ attributes: { exclude: ['password'] } });
+  console.log(result);
+  return result;
+};
+
 const findUser = async (req, _res) => {
   const { email } = req.body;
   const result = await User.findAll({ where: { email } });
@@ -15,4 +21,5 @@ const findUser = async (req, _res) => {
 module.exports = {
   createUser,
   findUser,
+  getAllUsers,
 };
