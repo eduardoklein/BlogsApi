@@ -1,40 +1,40 @@
 const UserModel = (sequelize, DataTypes) => {
     const User = sequelize.define('User', {
-        id: {
-          type: DataTypes.INTEGER,
-          primaryKey: true,
-          autoIncrement: true,
-        },
-        displayName: {
-          type: DataTypes.STRING,
-          allowNull: false
-        },
-        email: {
-          type: DataTypes.STRING,
-          allowNull: false,
-        },
-        password: {
-          type: DataTypes.STRING,
-          allowNull: false
-        },
-        image: {
-          type: DataTypes.STRING,
-          allowNull: false
-        }
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+         autoIncrement: true,
+      },
+      displayName: {
+        type: DataTypes.STRING,
+        allowNull: false
+      },
+      email: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      password: {
+        type: DataTypes.STRING,
+        allowNull: false
+      },
+      image: {
+        type: DataTypes.STRING,
+        allowNull: false
+      }
     }, {
-        underscored: true,
-        tableName: 'users',
-        timestamps: false,
+      underscored: true,
+      tableName: 'users',
+      timestamps: false,
     });
 
-    // User.associate = (models) => {
-    //   User.hasMany(models.BlogPost, {
-    //       foreignKey: 'user_id',
-    //       as: 'blog_posts'
-    //     });
-    // };
+  User.associate = (models) => {
+    User.hasMany(models.BlogPost, {
+        foreignKey: 'user_id',
+        as: 'blog_posts'
+      });
+  };
 
-    return User;
+  return User;
 };
 
 module.exports = UserModel;
