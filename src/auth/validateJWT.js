@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const secret = process.env.JWT_SECRET || 'suaSenhaSecreta';
+const secret = 'suaSenhaSecreta';
 
 function extractToken(bearerToken) {
   return bearerToken.split(' ')[1];
@@ -14,7 +14,7 @@ const validateToken = (req, res, next) => {
   const token = extractToken(bearerToken);
   try {
     const decoded = jwt.verify(token, secret);
-    console.log(decoded);
+    res.locals.user = { id: decoded.id };
     next();
   } catch (err) {
     return res.status(401).json({ message: 'Expired or invalid token' });

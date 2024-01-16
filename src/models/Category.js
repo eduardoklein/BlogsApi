@@ -11,7 +11,7 @@ const CategoryModel = (sequelize, DataTypes) => {
         }
     }, {
         underscored: true,
-        tableName: 'categorys',
+        tableName: 'categories',
         timestamps: false,
     });
 
