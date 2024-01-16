@@ -3,7 +3,7 @@ const UserModel = (sequelize, DataTypes) => {
       id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
-         autoIncrement: true,
+        autoIncrement: true,
       },
       displayName: {
         type: DataTypes.STRING,
