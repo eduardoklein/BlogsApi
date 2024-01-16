@@ -6,10 +6,10 @@ const createCategory = async (req, _res) => {
   return result;
 };
 
-// const getAllUsers = async (_req, _res) => {
-//   const result = await User.findAll({ attributes: { exclude: ['password'] } });
-//   return result;
-// };
+const getAllCategories = async (_req, _res) => {
+  const result = await Category.findAll();
+  return result;
+};
 
 // const getUserById = async (req, res) => {
 //   const { id } = req.params;
@@ -28,7 +28,7 @@ const createCategory = async (req, _res) => {
 
 module.exports = {
   createCategory,
+  getAllCategories,
 //   findUser,
-//   getAllUsers,
 //   getUserById,
 };

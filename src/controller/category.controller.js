@@ -1,9 +1,9 @@
 const categoryService = require('../services/category.service');
 
-// const getAllUsers = async (req, res) => {
-//   const result = await userService.getAllUsers(req, res);
-//   return res.status(200).json(result);
-// };
+const getAllCategories = async (req, res) => {
+  const result = await categoryService.getAllCategories(req, res);
+  return res.status(200).json(result);
+};
 
 // const getUserById = async (req, res) => {
 //   const result = await userService.getUserById(req, res);
@@ -17,6 +17,6 @@ const createCategory = async (req, res) => {
 
 module.exports = {
   createCategory,
-//   getAllUsers,
+  getAllCategories,
 //   getUserById,
 };
