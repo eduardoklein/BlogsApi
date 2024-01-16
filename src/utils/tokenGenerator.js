@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const secret = 'suaSenhaSecreta';
+const secret = process.env.JWT_SECRET || 'suaSenhaSecreta';
 
 const generateToken = (id) => {
   const token = jwt.sign({ sub: { id } }, secret, { expiresIn: '1d', algorithm: 'HS256' });

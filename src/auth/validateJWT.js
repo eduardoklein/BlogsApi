@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const secret = 'suaSenhaSecreta';
+const secret = process.env.JWT_SECRET || 'suaSenhaSecreta';
 
 function extractToken(bearerToken) {
   return bearerToken.split(' ')[1];
