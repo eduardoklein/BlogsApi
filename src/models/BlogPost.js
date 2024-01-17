@@ -15,19 +15,17 @@ const BlogPostModel = (sequelize, DataTypes) => {
       },
       userId: {
         type: DataTypes.INTEGER,
-        references: {
-          model: 'users',
-          key: 'id',
-        },
-      },
-      published: {
-        type: DataTypes.DATE,
+        foreignKey: true,
         allowNull: false,
       },
       updated: {
         type: DataTypes.DATE,
         allowNull: false,
-      }
+      },
+      published: {
+        type: DataTypes.DATE,
+        allowNull: false,
+      },
     },
     {
       underscored: true,
@@ -43,6 +41,6 @@ const BlogPostModel = (sequelize, DataTypes) => {
     };
   
   return BlogPost;
-  };
+};
   
   module.exports = BlogPostModel;

@@ -14,7 +14,7 @@ const validateToken = (req, res, next) => {
   const token = extractToken(bearerToken);
   try {
     const decoded = jwt.verify(token, secret);
-    res.locals.user = { id: decoded.id };
+    req.userId = decoded.sub.id;
     next();
   } catch (err) {
     return res.status(401).json({ message: 'Expired or invalid token' });
