@@ -8,6 +8,6 @@ const postRouter = Router();
 
 postRouter.post('/', validateJWT, createPostFieldsValidate, categoriesExist, createPost);
 
-postRouter.get('/', getAllPosts);
+postRouter.get('/', validateJWT, getAllPosts);
 
 module.exports = postRouter;

@@ -1,4 +1,4 @@
-const { BlogPost } = require('../models');
+const { BlogPost, User, Category } = require('../models');
 const insertIntoPostCategory = require('./postCategory.service');
 
 const createPost = async (req, _res) => {
@@ -12,9 +12,11 @@ const createPost = async (req, _res) => {
 };
 
 const getAllPosts = async (_req, _res) => {
-  console.log(BlogPost);
-  const result = await BlogPost.findAll();
-  return result;
+  const allPosts = await BlogPost.findAll({ include: [
+    { model: User, as: 'user', attributes: { exclude: ['password'] } },
+    { model: Category, as: 'categories', through: { attributes: [] } },
+  ] });
+  return allPosts;
 };
 
 module.exports = {
