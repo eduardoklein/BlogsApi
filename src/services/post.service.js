@@ -19,7 +19,22 @@ const getAllPosts = async (_req, _res) => {
   return allPosts;
 };
 
+const getPostById = async (req, res) => {
+  const { id } = req.params;
+  console.log(id);
+  const result = await BlogPost.findOne({ where: { id },
+    include: [
+      { model: User, as: 'user', attributes: { exclude: ['password'] } },
+      { model: Category, through: { attributes: [] }, as: 'categories' },
+    ] });
+  if (!result) {
+    return res.status(404).json({ message: 'Post does not exist' });
+  }
+  return result;
+};
+
 module.exports = {
   createPost,
   getAllPosts,
+  getPostById,
 };
