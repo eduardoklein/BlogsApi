@@ -1,11 +1,14 @@
 const { Router } = require('express');
-const { createPost, getAllPosts, getPostById, editPost } = require('../controller/post.controller');
+const { createPost, 
+  getAllPosts, getPostById, editPost, deletePost } = require('../controller/post.controller');
 const { createPostFieldsValidate, 
   categoriesExist } = require('../middlewares/createPostFieldsValidate');
 const updatePostFieldValidate = require('../middlewares/updatePostFieldValidate');
 const validateJWT = require('../auth/validateJWT');
 
 const postRouter = Router();
+
+postRouter.delete('/:id', validateJWT, deletePost);
 
 postRouter.put('/:id', validateJWT, updatePostFieldValidate, editPost);
 
