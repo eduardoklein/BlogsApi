@@ -26,9 +26,15 @@ const findUser = async (req, _res) => {
   return result;
 };
 
+const deleteCurrentUser = async (req, _res) => {
+  const { userId } = req;
+  await User.destroy({ where: { id: userId } });
+};
+
 module.exports = {
   createUser,
   findUser,
   getAllUsers,
   getUserById,
+  deleteCurrentUser,
 };

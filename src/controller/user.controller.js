@@ -18,8 +18,14 @@ const createUser = async (req, res) => {
   return res.status(201).json({ token });
 };
 
+const deleteCurrentUser = async (req, res) => {
+  await userService.deleteCurrentUser(req, res);
+  return res.status(204).end();
+};
+
 module.exports = {
   createUser,
   getAllUsers,
   getUserById,
+  deleteCurrentUser,
 };
