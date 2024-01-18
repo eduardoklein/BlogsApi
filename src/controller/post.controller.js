@@ -12,6 +12,9 @@ const getAllPosts = async (req, res) => {
 
 const getPostById = async (req, res) => {
   const result = await postService.getPostById(req, res);
+  if (!result) {
+    return res.status(404).json({ message: 'Post does not exist' });
+  }
   return res.status(200).json(result);
 };
 
