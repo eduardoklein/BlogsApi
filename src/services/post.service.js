@@ -21,7 +21,6 @@ const getAllPosts = async (_req, _res) => {
 
 const getPostById = async (req, res) => {
   const { id } = req.params;
-  console.log(id);
   const result = await BlogPost.findOne({ where: { id },
     include: [
       { model: User, as: 'user', attributes: { exclude: ['password'] } },
@@ -33,8 +32,21 @@ const getPostById = async (req, res) => {
   return result;
 };
 
+const editPost = async (req, _res) => {
+  const { title, content } = req.body;
+  const { id } = req.params;
+  const post = await getPostById(req);
+  if (post.userId !== req.userId) {
+    return false;
+  }
+  await BlogPost.update({ title, content }, { where: { id } });
+  const editedPost = await getPostById(req);
+  return editedPost;
+};
+
 module.exports = {
   createPost,
   getAllPosts,
   getPostById,
+  editPost,
 };

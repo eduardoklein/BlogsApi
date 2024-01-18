@@ -12,7 +12,15 @@ const getAllPosts = async (req, res) => {
 
 const getPostById = async (req, res) => {
   const result = await postService.getPostById(req, res);
-  console.log(result);
+  return res.status(200).json(result);
+};
+
+const editPost = async (req, res) => {
+  const { id } = req.params;
+  const result = await postService.editPost(req, res, id);
+  if (!result) {
+    return res.status(401).json({ message: 'Unauthorized user' });
+  }
   return res.status(200).json(result);
 };
 
@@ -20,4 +28,5 @@ module.exports = {
   createPost,
   getAllPosts,
   getPostById,
+  editPost,
 };
