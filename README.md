@@ -10,8 +10,6 @@ Este projeto é uma API para gerenciamento de blogs, desenvolvida como parte do 
 - [Como Usar](#como-usar)
 - [Endpoints](#endpoints)
 - [Testes](#testes)
-- [Contribuição](#contribuição)
-- [Licença](#licença)
 
 ## Tecnologias Utilizadas
 
